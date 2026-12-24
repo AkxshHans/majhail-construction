@@ -67,6 +67,17 @@ $$('.job').forEach(function(card){
   },{threshold:.5}).observe(card);
 });
 
+/* reviews: change every 3 seconds, hold on hover, focus or pause */
+(function(){
+  var revs=$$('.rev'),dots=$$('.rev-dot'),btn=$('.rev-pause'),box=$('.reviews'),i=0,stop=reduce,hover=false,timer;
+  function show(n){i=(n+revs.length)%revs.length;revs.forEach(function(r,k){r.classList.toggle('on',k===i)});dots.forEach(function(d,k){d.classList.toggle('on',k===i)})}
+  function run(){clearInterval(timer);if(!stop)timer=setInterval(function(){if(!hover)show(i+1)},3000);btn.textContent=stop?'Play':'Pause'}
+  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);run()})});
+  btn.addEventListener('click',function(){stop=!stop;run()});
+  var s=$('.rev-stack');s.addEventListener('mouseenter',function(){hover=true});s.addEventListener('mouseleave',function(){hover=false});
+  run();
+})();
+
 function done(){if(loader){loader.style.display='none';loader=null}}
 if(!hasG||reduce){done();if(reduce){video.controls=true}return}
 gsap.registerPlugin(ScrollTrigger);
